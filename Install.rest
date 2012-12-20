@@ -87,7 +87,7 @@ If you ever modify the .conf file then you'll need to rerun the above command ag
 
 Now you can run the server::
 
-  m2sh start -db /etc/mongrel2.conf -name main -sudo
+  m2sh start -db /etc/mongrel2.sqlite -name main -sudo
 
 Passing ``-sudo`` will instruct m2sh to launch the mongrel2 process itself using sudo. If mongrel2 is run as root like this, it will also drop privileges and daemonize. This should also allow running on low ports. If you omit ``-sudo``, then mongrel2 will run with the permissions of the current user and stay in the foreground.
 
