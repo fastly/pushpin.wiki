@@ -30,6 +30,8 @@ Now build/install it::
   sudo make install
   sudo cp zurl.conf.example /etc/zurl.conf
 
+If you plan to route to a web server that lives on the same machine as zurl, or within the same network, be sure to adjust or remove the "deny" field in zurl.conf. By default it blocks access to internal HTTP servers.
+
 To start it, just do::
 
   zurl &
@@ -122,5 +124,13 @@ Be sure to edit pushpin.conf and change the occurrence of "domains.example" to "
 Running
 =======
 
+Run the two processes::
+
   proxy/pushpin-proxy --verbose --config=pushpin.conf &
   python handler/pushpin-handler.py --config=pushpin.conf &
+
+Be sure to edit the "domains" file with backend routing information. For example, if you want "localhost" to route your application web server listening on port 8080, then the file should have an entry::
+
+  localhost localhost:8080
+
+If you edit this file while ``pushpin-proxy`` is running, it will notice and reread the file. There is no need to restart the process.
