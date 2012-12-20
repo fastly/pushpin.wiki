@@ -1,0 +1,126 @@
+Dependencies
+============
+
+Pushpin depends on 3 other programs: Mongrel2, Zurl, and Redis. Let's install them first.
+
+Redis
+-----
+
+This one is easy and it's probably in your distro already. From Ubuntu::
+
+  sudo apt-get install redis-server
+
+The package should also ensure it is running now, and on bootup.
+
+Zurl
+----
+
+This depends on Qt, QCA, and ZeroMQ. Get that stuff::
+
+  sudo apt-get install libzmq-dev libqt4-dev libqca2-dev libqca2-plugin-ossl
+
+Now build/install it::
+
+  git clone git://github.com/fanout/zurl.git
+  cd zurl
+  git submodule init
+  git submodule update
+  ./configure
+  make
+  sudo make install
+  sudo cp zurl.conf.example /etc/zurl.conf
+
+To start it, just do::
+
+  zurl &
+
+There is no init script available so it's your responsibility to make sure zurl is running, either now or after future reboots.
+
+Mongrel2
+--------
+
+This depends on ZeroMQ and sqlite::
+
+  sudo apt-get install libzmq-dev libsqlite3-dev
+
+Now build/install it::
+
+  git clone git://github.com/fanout/mongrel2.git
+  cd mongrel2
+  make all
+  sudo make install
+  sudo mkdir /etc/mongrel2 /etc/mongrel2/logs /etc/mongrel2/run /etc/mongrel2/tmp
+
+Now create a simple config file /etc/mongrel2/mongrel2.conf, like this::
+
+  handler = Handler(
+      send_spec="tcp://127.0.0.1:9997",
+      send_ident="34f9ceee-cd52-4b7f-b197-88bf2f0ec378",
+      recv_spec="tcp://127.0.0.1:9998", recv_ident="")
+
+  # your main host
+  host = Host(name="default", routes={ "/": handler })
+
+  # the server to run them all
+  main = Server(
+      uuid="2f62bd5-9e59-49cd-993c-3b6013c28f05",
+      access_log="/logs/access.log",
+      error_log="/logs/error.log",
+      chroot="/etc/mongrel2",
+      pid_file="/run/mongrel2.pid",
+      default_host="default",
+      name="main",
+      port=6767,
+      filters = [],
+      hosts=[host]
+  )
+
+  settings = { "zeromq.threads": 1 }
+
+  servers = [main]
+
+This instructs mongrel2 to listen for HTTP requests on port 6767. You can change the port of course, though if you use port 80 you'll need to launch as root (more on this below). Next, mint the config into an sqlite file::
+
+  sudo m2sh load -config /etc/mongrel2/mongrel2.conf -db /etc/mongrel2/mongrel2.sqlite
+
+If you ever modify the .conf file then you'll need to rerun the above command again to compile it.
+
+Now you can run the server::
+
+  m2sh start -db /etc/mongrel2.conf -name main -sudo
+
+Passing ``-sudo`` will instruct m2sh to launch the mongrel2 process itself using sudo. If mongrel2 is run as root like this, it will also drop privileges and daemonize. This should also allow running on low ports. If you omit ``-sudo``, then mongrel2 will run with the permissions of the current user and stay in the foreground.
+
+There is no init script available so it's your responsibility to make sure mongrel2 is running, either now or after future reboots.
+
+Other stuff
+-----------
+
+Pushpin depends on python and some additional libs. Get them::
+
+  sudo apt-get install qjson-dev python python-dev python-pip
+  sudo pip install pyzmq redis tnetstring
+
+Building
+========
+
+To build Pushpin::
+
+  git clone git://github.com/fanout/pushpin.git
+  cd pushpin
+  git submodule init
+  git submodule update
+  cd proxy
+  ./configure
+  make
+  cd ..
+  cp pushpin.conf.example pushpin.conf
+  cp domains.example domains
+
+Be sure to edit pushpin.conf and change the occurrence of "domains.example" to "domains".
+
+Running
+=======
+
+  proxy/pushpin-proxy --verbose --config=pushpin.conf &
+  python handler/pushpin-handler.py --config=pushpin.conf &
