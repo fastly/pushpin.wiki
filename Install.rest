@@ -10,7 +10,7 @@ If you're using Ubuntu 12.04 or higher then all dependencies can be installed vi
   sudo apt-get update
   sudo apt-get install mongrel2-core zurl redis-server libqt4-dev \
     libqca2-dev libqjson-dev libzmq-dev python-zmq python-redis \
-    python-setproctitle python-pip
+    python-setproctitle python-jinja2 python-pip
   sudo pip install tnetstring # the one library not available in apt
 
 Otherwise, you may need to install many of these packages from source. I'll go over only the somewhat "interesting" ones below.
