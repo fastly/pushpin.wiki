@@ -83,8 +83,8 @@ It's a good idea to have Pushpin managed by Upstart so that it is run at boot. H
   stop on runlevel [!2345]
 
   respawn
-  exec su nobody -c "/opt/pushpin/pushpin --config=/opt/pushpin/pushpin.conf"
+  exec /opt/pushpin/pushpin --config=/opt/pushpin/pushpin.conf
 
-Save this as /etc/init/pushpin.conf. It assumes pushpin is installed into /opt/pushpin and that the "nobody" user has write access to /opt/pushpin/runner/log and /opt/pushpin/runner/run. Then launch::
+Save this as /etc/init/pushpin.conf. It assumes pushpin is installed into /opt/pushpin. Then launch::
 
   sudo start pushpin
