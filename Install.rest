@@ -1,3 +1,5 @@
+Here we'll go over how to set up Pushpin and its dependencies.
+
 Dependencies
 ============
 
