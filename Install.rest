@@ -7,6 +7,7 @@ If you're using Ubuntu 12.04 or higher then all dependencies can be installed vi
 
   sudo apt-get install python-software-properties
   sudo add-apt-repository "deb http://packages.fanout.io/debian unstable main"
+  curl http://packages.fanout.io/debian/key.asc | sudo apt-key add -
   sudo apt-get update
   sudo apt-get install mongrel2-core zurl redis-server libqt4-dev \
     libqca2-dev libqjson-dev libzmq-dev python-zmq python-redis \
