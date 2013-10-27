@@ -34,16 +34,15 @@ Now build/install it::
 Zurl
 ----
 
-This depends on Qt, QCA, and ZeroMQ. Get that stuff::
+This depends on Qt, libcurl, and ZeroMQ. Get that stuff::
 
-  sudo apt-get install libzmq-dev libqt4-dev libqca2-dev libqca2-plugin-ossl
+  sudo apt-get install libzmq-dev libqt4-dev libcurl4-openssl-dev
 
 Now build/install it::
 
   git clone git://github.com/fanout/zurl.git
   cd zurl
-  git submodule init
-  git submodule update
+  git submodule init && git submodule update
   ./configure
   make
   sudo make install
@@ -55,8 +54,7 @@ To build Pushpin::
 
   git clone git://github.com/fanout/pushpin.git
   cd pushpin
-  git submodule init
-  git submodule update
+  git submodule init && git submodule update
   make
 
 Running
@@ -68,6 +66,10 @@ Grab the default config files and run::
   cp config/routes.example routes
   ./pushpin
 
+You can also install it::
+
+  sudo make install
+
 The routes file should contain a line like this::
 
   * localhost:80
@@ -78,14 +80,14 @@ The routes file may be edited while pushpin is running. It will notice and rerea
 
 It's a good idea to have Pushpin managed by Upstart so that it is run at boot. Here's an example Upstart config::
 
-  description "pushpin realtime HTTP service"
+  description "pushpin"
 
   start on runlevel [2345]
   stop on runlevel [!2345]
 
   respawn
-  exec /opt/pushpin/pushpin
+  exec /usr/local/bin/pushpin
 
-Save this as /etc/init/pushpin.conf. It assumes pushpin is installed into /opt/pushpin. Then launch::
+Save this as /etc/init/pushpin.conf. It assumes pushpin is installed in the default location. Then launch::
 
   sudo start pushpin
