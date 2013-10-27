@@ -3,7 +3,7 @@ Here we'll go over how to set up Pushpin and its dependencies.
 Dependencies
 ============
 
-If you're using Ubuntu 12.04 or higher then all dependencies can be installed via package management::
+If you're using Debian or Ubuntu, then most dependencies can be installed via package management::
 
   sudo apt-get install python-software-properties
   sudo add-apt-repository "deb http://packages.fanout.io/debian unstable main"
