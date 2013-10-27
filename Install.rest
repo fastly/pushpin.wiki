@@ -14,7 +14,7 @@ If you're using Debian or Ubuntu, then most dependencies can be installed via pa
     python-setproctitle python-jinja2 python-pip python-dev
   sudo pip install tnetstring # the one library not available in apt
 
-For the rest, you'll need to install from source. I'll go over only the somewhat "interesting" ones below.
+For the rest, you'll need to install from source. We'll go over only the somewhat "interesting" ones below.
 
 Mongrel2
 --------
