@@ -3,10 +3,6 @@ Here we'll go over how to set up Pushpin and its dependencies.
 Dependencies
 ============
 
-If you're using Debian or Ubuntu then most dependencies can be installed via package management::
-
-  sudo apt-get install redis-server pkg-config libqt4-dev libqca2-dev
-
 For the rest, you'll need to install from source. We'll go over only the somewhat "interesting" ones below.
 
 Mongrel2
