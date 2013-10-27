@@ -5,10 +5,13 @@ Dependencies
 
 If you're using Debian or Ubuntu, then most dependencies can be installed via package management::
 
+  sudo add-apt-repository "deb http://packages.fanout.io/debian unstable main"
+  curl http://packages.fanout.io/debian/key.asc | sudo apt-key add -
+  sudo apt-get update
   sudo apt-get install mongrel2-core zurl redis-server pkg-config \
     libqt4-dev libqca2-dev libqjson-dev libzmq-dev python-zmq python-redis \
     python-setproctitle python-jinja2 python-pip python-dev
-  sudo pip install tnetstring # the one library not available in apt
+  sudo pip install tnetstring
 
 For the rest, you may need to install from source. I'll go over only the somewhat "interesting" ones below.
 
