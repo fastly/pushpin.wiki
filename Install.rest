@@ -3,16 +3,12 @@ Here we'll go over how to set up Pushpin and its dependencies.
 Dependencies
 ============
 
-If you're using Ubuntu 12.04 or higher then all dependencies can be installed via package management::
+If you're using Debian or Ubuntu then most of the dependencies can be installed via package management::
 
-  sudo apt-get install python-software-properties
-  sudo add-apt-repository "deb http://packages.fanout.io/debian unstable main"
-  curl http://packages.fanout.io/debian/key.asc | sudo apt-key add -
-  sudo apt-get update
-  sudo apt-get install mongrel2-core zurl redis-server pkg-config \
-    libqt4-dev libqca2-dev libqjson-dev libzmq-dev python-zmq python-redis \
+  sudo apt-get install redis-server pkg-config libqt4-dev libqca2-dev \
+    libqca2-plugin-ossl libqjson-dev libzmq-dev python-zmq python-redis \
     python-setproctitle python-jinja2 python-pip python-dev
-  sudo pip install tnetstring # the one library not available in apt
+  sudo pip install tnetstring
 
 Otherwise, you may need to install many of these packages from source. I'll go over only the somewhat "interesting" ones below.
 
