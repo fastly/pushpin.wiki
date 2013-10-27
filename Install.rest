@@ -19,7 +19,7 @@ Otherwise, you may need to install many of these packages from source. I'll go o
 Mongrel2
 --------
 
-The git develop branch of this program is needed. It depends on ZeroMQ and sqlite::
+The git release/1.9.0 or develop branch of this program is needed. It depends on ZeroMQ and sqlite::
 
   sudo apt-get install libzmq-dev libsqlite3-dev sqlite3
 
@@ -27,7 +27,7 @@ Now build/install it::
 
   git clone git://github.com/zedshaw/mongrel2.git
   cd mongrel2
-  git checkout develop
+  git checkout release/1.9.0 && git submodule init && git submodule update
   make clean all
   sudo make install
 
