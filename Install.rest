@@ -3,12 +3,23 @@ Here we'll go over how to set up Pushpin and its dependencies.
 Dependencies
 ============
 
-For the rest, you'll need to install from source. We'll go over only the somewhat "interesting" ones below.
+If you're using Ubuntu 12.04 or higher then all dependencies can be installed via package management::
+
+  sudo apt-get install python-software-properties
+  sudo add-apt-repository "deb http://packages.fanout.io/debian unstable main"
+  curl http://packages.fanout.io/debian/key.asc | sudo apt-key add -
+  sudo apt-get update
+  sudo apt-get install mongrel2-core zurl redis-server pkg-config \
+    libqt4-dev libqca2-dev libqjson-dev libzmq-dev python-zmq python-redis \
+    python-setproctitle python-jinja2 python-pip python-dev
+  sudo pip install tnetstring # the one library not available in apt
+
+Otherwise, you may need to install many of these packages from source. I'll go over only the somewhat "interesting" ones below.
 
 Mongrel2
 --------
 
-The git 1.9 or develop branch of this program is needed. It depends on ZeroMQ and sqlite::
+The git develop branch of this program is needed. It depends on ZeroMQ and sqlite::
 
   sudo apt-get install libzmq-dev libsqlite3-dev sqlite3
 
@@ -16,18 +27,16 @@ Now build/install it::
 
   git clone git://github.com/zedshaw/mongrel2.git
   cd mongrel2
-  git checkout release/1.9.0
-  git submodule init
-  git submodule update
+  git checkout develop
   make clean all
   sudo make install
 
 Zurl
 ----
 
-This depends on Qt, libcurl and ZeroMQ. Get that stuff::
+This depends on Qt, QCA, and ZeroMQ. Get that stuff::
 
-  sudo apt-get install libzmq-dev libqt4-dev libcurl4-openssl-dev
+  sudo apt-get install libzmq-dev libqt4-dev libqca2-dev libqca2-plugin-ossl
 
 Now build/install it::
 
@@ -59,10 +68,6 @@ Grab the default config files and run::
   cp config/routes.example routes
   ./pushpin
 
-You can also install it::
-
-  sudo make install
-
 The routes file should contain a line like this::
 
   * localhost:80
@@ -73,14 +78,14 @@ The routes file may be edited while pushpin is running. It will notice and rerea
 
 It's a good idea to have Pushpin managed by Upstart so that it is run at boot. Here's an example Upstart config::
 
-  description "pushpin"
+  description "pushpin realtime HTTP service"
 
   start on runlevel [2345]
   stop on runlevel [!2345]
 
   respawn
-  exec /usr/local/bin/pushpin
+  exec /opt/pushpin/pushpin
 
-Save this as /etc/init/pushpin.conf. It assumes pushpin was installed with "make install". Then launch::
+Save this as /etc/init/pushpin.conf. It assumes pushpin is installed into /opt/pushpin. Then launch::
 
   sudo start pushpin
