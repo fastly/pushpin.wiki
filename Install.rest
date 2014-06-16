@@ -12,6 +12,8 @@ If you're using Debian or Ubuntu, then most dependencies can be installed via pa
 
 For the rest, you may need to install from source. We'll go over only the somewhat "interesting" ones below.
 
+For ubuntu 14.04 version. We should use libzmq3-dev instead of libzmq-dev because an issue was reported.
+
 Mongrel2
 --------
 
