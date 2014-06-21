@@ -62,9 +62,7 @@ Running
 
 Grab the default config files and run::
 
-  cp config/pushpin.conf pushpin.conf
-  cp config/internal.conf internal.conf
-  cp config/routes routes
+  cp config/pushpin.conf config/internal.conf config/routes .
   ./pushpin
 
 You can also install it::
