@@ -5,16 +5,12 @@ Dependencies
 
 If you're using Debian or Ubuntu, then most dependencies can be installed via package management::
 
-  sudo apt-get install redis-server pkg-config libqt4-dev libqca2-dev \
-    libqca2-plugin-ossl libqjson-dev libzmq-dev python-zmq python-redis \
-    python-setproctitle python-jinja2 python-pip python-dev
-  sudo pip install tnetstring
+  sudo apt-get install pkg-config libqt4-dev libqca2-dev \
+    libqca2-plugin-ossl libqjson-dev libzmq3-dev python-zmq \
+    python-setproctitle python-jinja2 python-tnetstring \
+    mongrel2-core zurl
 
-For the rest, you may need to install from source. We'll go over only the somewhat "interesting" ones below.
-
-Note: For Ubuntu 14.04, install libzmq3-dev (instead of libzmq-dev) as this is what python-zmq is compiled against. It's important that all programs using zmq are compiled against the same versions.
-
-Note: For recent versions of Debian and Ubuntu, tnetstring is available as the python-tnetstring package. This means you don't need python-dev or python-pip in order to install.
+If these dependencies are unavailable then you may need to install from source. We'll go over the somewhat interesting ones below.
 
 Mongrel2
 --------
