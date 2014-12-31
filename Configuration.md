@@ -26,7 +26,7 @@ The route condition may be a full domain or an asterisk to indicate any domain. 
     example.net 192.168.1.101:80
     * 192.168.1.102:80
 
-If an incoming request's Host parameter matches "example.com" or "example.net", then one of the domain-specific routes will used. Otherwise, the last route will be used as a catch-all. Note that the ordering of the lines does not matter. The following file would produce the same results:
+If an incoming request's Host parameter matches "example.com" or "example.net", then one of the domain-specific routes will be used. Otherwise, the last route will be used as a catch-all. Partial wildcards (e.g. "example.*") are not supported. Note that the ordering of the lines does not matter. The following file would produce the same results:
 
     example.com 192.168.1.100:80
     * 192.168.1.102:80
