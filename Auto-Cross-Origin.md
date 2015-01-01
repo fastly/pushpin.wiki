@@ -28,7 +28,7 @@ When the Auto Cross-Origin feature is enabled, `Access-Control-*` headers are au
 JSONP
 -----
 
-If a GET request is received with `callback` query parameter, then Pushpin will proxy the request out as a POST instead. The method can be overriden with the `_method` query parameter. Headers can be provided with the `_headers` query parameter containing a JSON object of header keys and values. The request body can be provided with the `_body` query parameter, containing arbitrary data. It is possible to fine-tune how JSONP works using Pushpin's various `jsonp_*` condition parameters in the routes file.
+If a GET request is received with a `callback` query parameter, then Pushpin will proxy the request out as a POST instead. The method can be overriden with the `_method` query parameter. Headers can be provided with the `_headers` query parameter containing a JSON object of header keys and values. The request body can be provided with the `_body` query parameter, containing arbitrary data. It is possible to fine-tune how JSONP works using Pushpin's various `jsonp_*` condition parameters in the routes file.
 
 There are two JSONP response modes: basic and extended. The default is extended, where the entire HTTP response is encoded in a JSON value passed to the callback:
 
