@@ -5,10 +5,64 @@ Pushpin has two primary configuration files: pushpin.conf and routes. The pushpi
 
 If a relative path is used, then the file is looked up relative to the location of pushpin.conf.
 
+Pushpin.conf
+============
+
+It is generally not necessary to edit pushpin.conf. You'll spend more time with the [routes file](#routes). However, if you need to change bind addresses or ports, or global settings that affect all routes, then this is the file to work with.
+
+The pushpin.conf file is an INI-style formatted config file with four sections: global, runner, proxy, and handler. Below are descriptions of the public fields:
+
+Global
+------
+
+* `libdir={path}`: Path to pushpin library files (e.g. /usr/lib/pushpin). If unspecified, the libdir will be derived relatively (to allow launching Pushpin from within the source tree without installation).
+* `include=internal.conf`: Tells Pushpin to find additional configuration in a separate file called internal.conf. These contain "private" settings used by Pushpin components that may change between releases. You can override them in pushpin.conf at your own risk.
+
+Runner
+------
+
+When you run the `pushpin` executable, you're invoking a runner that simply runs other programs. The runner progrma uses the runner section of pushpin.conf to know what to launch and how.
+
+* `services={stringlist}`: Comma-delimited list of services to run. If you want to run any of the services independently from the runner, you can remove them from this list. For example, if you are debugging `pushpin-proxy`, you can remove it from the services list, run `pushpin` to launch everything *except* `pushpin-proxy`, and then run the `pushpin-proxy` executable manually (perhaps with gdb or valgrind or such). Technically you can run each process manually and not use the runner at all!
+* `http_port={port}`: For the mongrel2 service, run an instance accepting non-SSL traffic on this port.
+* `https_ports={ports}`: Comma-delimited list of ports. For the mongrel2 service, run an instance accepting SSL traffic for each port specified. See the [SSL](#ssl) section.
+* `configdir={path}`: Path to runner config dir. This is where service config template files live, among other things.
+* `rundir={path}`: Where the runner should place runtime files such as pid files.
+* `logdir={path}`: Where the runner should write logfiles.
+* `mongrel2_bin={path}`: Full path of mongrel2 executable to use. Useful if you want the runner to launch a development version, e.g. `mongrel2_bin=/home/user/dev/mongrel2/bin/mongrel2`.
+* `m2sh_bin={path}`: Full path of m2sh executable to use.
+* `zurl_bin={path}`: Full path of zurl executable to use.
+
+Proxy
+-----
+
+Configuration used by the `pushpin-proxy` program.
+
+* `routesfile={path}`: Path to the "routes" file. If a relative path is used, then the file is looked up relative to the location of pushpin.conf.
+* `auto_cross_origin={true|false}`: If true, enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See the [Auto Cross-Origin](#auto-cross-origin) section.
+* `set_x_forwarded_protocol={true|false}`: If true, set the `X-Forwarded-Protocol` header when proxying.
+* `x_forwarded_for={instructions}`: Comma-delimited list of instructions for handling `X-Forwarded-For` headers. See the [X-Forwarded-For](#x-forwarded-for) section.
+* `x_forwarded_for_trusted={instructions}`: Comma-delimited list of instructions for handling `X-Forwarded-For` headers from senders verified with `upstream_key`. See the [X-Forwarded-For](#x-forwarded-for) section.
+* `orig_headers_need_mark={header list}`: Magic parameter to help enable perfect header preservation across proxying. You almost certainly don't need this, but if you think you do, then ask about it on the mailing list. Used by [WebhookInbox](http://webhookinbox.com/).
+* `sig_iss={issuer}`: When signing outbound requests, use as the JWT `iss` claim field. Default is "pushpin".
+* `sig_key={key}`: When signing outbound requests, use as the JWT key. Prepend value with `base64:` to use a Base64-encoded binary key.
+* `upstream_key={key}`: Used to chain multiple Pushpin instances on a network path, which enables subscription forwarding. Set to the key used by the instance in front of this one. Prepend value with `base64:` to use a Base64-encoded binary key.
+
+Handler
+-------
+
+Configuration used by the `pushpin-handler` program.
+
+* `push_in_spec={spec}`: ZeroMQ spec (bind PULL) for receiving publish commands.
+* `push_in_http_addr={addr}`: TCP address to bind on for receiving publish commands via HTTP.
+* `push_in_http_port={port}`: TCP port to bind on for receiving publish commands via HTTP.
+* `stats_spec={spec}`: ZeroMQ spec (bind PUB) for sending stats.
+* `command_spec={spec}`: ZeroMQ spec (bind REP) for receiving commands.
+
 Routes
 ======
 
-The routes file is a text file where each line represents a proxying route. The format of each line is a route condition and then one or more routing targets, all separated by spaces.
+The routes file is a text file where each line specifies a proxying route. The format of each line is a route condition and then one or more routing targets, all separated by spaces.
 
 For example, here's a simple routes file containing one line:
 
@@ -66,7 +120,7 @@ Condition Parameters
 * `sig_key={key}`: When signing outbound requests, use as the JWT key. Prepend value with `base64:` to use a Base64-encoded binary key. Overrides `sig_key` in pushpin.conf.
 * `id`: Set an optional identifier for the route. The id will be included in data emitted from Pushpin's stats socket.
 * `prefix`: Prepend this value to all subscribed channel names. For example, if `prefix=app1-` is set for a route, and the target server uses a GRIP instruction to subscribe a client to channel "foo", then the client becomes subscribed to "app1-foo" instead.
-* `aco`: Enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. Overrides `auto_cross_origin=false` in pushpin.conf.
+* `aco`: Enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See the [Auto Cross-Origin](#auto-cross-origin) section. Overrides `auto_cross_origin=false` in pushpin.conf.
 * `jsonp_mode={basic|extended}`: In basic mode, the HTTP response body is wrapped in the JSONP callback. In extended mode, the entire HTTP response (headers and all) are encoded in JSON and then wrapped in the JSONP callback. The extended format is the same as expected by [Pollymer](/fanout/pollymer). Default is extended.
 * `json_cb={param}`: Specify the query parameter that specifies the JSONP callback to use. Default is "callback".
 * `json_body={param}`: Specify a query parameter that contains a JSON body for a JSONP request. If a client provides this query parameter, then the request body will be the query parameter's value with Content-Type application/json. The presence of this parameter is enough for the request to be considered a JSONP request, as long as `json_defcb` is also specified for the route. Otherwise, the client will need to supply a callback query parameter.
@@ -84,7 +138,53 @@ Target Parameters
 * `over_http`: For WebSocket connections, use HTTP to communicate with the target server. (WebSocket only)
 * `ipc_file_mode={mode}`: For ZeroMQ targets using an ipc spec, set the permissions of the FIFO object using octal. E.g. `ipc_file_mode=777`.
 
-Pushpin.conf
-============
+Routing Examples
+----------------
+
+Route HTTP traffic to port 8000 and WebSocket traffic to port 9000:
+
+    *,proto=ws localhost:9000
+    * localhost:8000
+
+Since the most specific route is always preferred, every incoming WebSocket connection will use the first route.
+
+Route non-SSL traffic to port 8000 and SSL traffic to port 8001:
+
+    *,ssl=yes localhost:8001
+    * localhost:8000
+
+Route HTTP/HTTPS traffic to ports 8000/8001 and WebSocket (WS/WSS) traffic to ports 9000/9001:
+
+    *,proto=ws,ssl=yes localhost:9001,ssl
+    *,proto=ws localhost:9000
+    *,ssl=yes localhost:8001,ssl
+    * localhost:8000
+
+Same as above, but more verbose:
+
+    *,proto=ws,ssl=yes localhost:9001,ssl
+    *,proto=ws,ssl=no localhost:9000
+    *,proto=http,ssl=yes localhost:8001,ssl
+    *,proto=http,ssl=no localhost:8000
+
+Same as above, but don't use SSL to communicate with the targets:
+
+    *,proto=ws,ssl=yes localhost:9001
+    *,proto=ws localhost:9000
+    *,ssl=yes localhost:8001
+    * localhost:8000
+
+X-Forwarded-For
+===============
+
+TBD.
+
+SSL
+===
+
+TBD.
+
+Auto Cross-Origin
+=================
 
 TBD.
