@@ -182,4 +182,16 @@ TBD.
 SSL
 ===
 
-TBD.
+Incoming connections are handled by Mongrel2. Each mongrel2 process listens on one port, servicing either SSL or non-SSL traffic. To listen for SSL connections, set the https_ports field in the runner section of pushpin.conf. E.g.:
+
+    [runner]
+    http_port=8000
+    https_ports=4430
+
+The above configuration will instruct Pushpin to launch two mongrel2 processes, one for SSL and one for non-SSL. Additionally, you need to provide default certificate files for each SSL port being listened on. In the above case, mongrel2 will expect the files `default_4430.crt` and `default_4430.key` to exist in the `runner/certs` directory. Both files should use PEM format, with the first file containing a concatenation of all certificates in the chain (minus the root cert) and the second file containing the private key of the primary certificate.
+
+If you wish to tweak SSL (and/or Mongrel2) configuration further, you can edit the runner/mongrel2.conf.template file. See the [Mongrel2 project](http://mongrel2.org) itself to learn more.
+
+Server Name Indication (SNI) is supported. You can add additional certs named after the domains of the certs. For example, to support "example.com" via SNI, you'd want to put `example.com.crt` and `example.com.key` in the `runner/certs` directory.
+
+When proxying to targets, Pushpin will connect using SSL if the target has the `ssl` parameter set.
