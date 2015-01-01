@@ -39,7 +39,7 @@ Proxy
 Configuration used by the `pushpin-proxy` program.
 
 * `routesfile={path}`: Path to the "routes" file. If a relative path is used, then the file is looked up relative to the location of pushpin.conf.
-* `auto_cross_origin={true|false}`: If true, enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See the [Auto Cross-Origin](#auto-cross-origin) section.
+* `auto_cross_origin={true|false}`: If true, enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See [[Auto Cross-Origin|Auto-Cross-Origin]].
 * `set_x_forwarded_protocol={true|false}`: If true, set the `X-Forwarded-Protocol` header when proxying.
 * `x_forwarded_for={instructions}`: Comma-delimited list of instructions for handling `X-Forwarded-For` headers. See the [X-Forwarded-For](#x-forwarded-for) section.
 * `x_forwarded_for_trusted={instructions}`: Comma-delimited list of instructions for handling `X-Forwarded-For` headers from senders verified with `upstream_key`. See the [X-Forwarded-For](#x-forwarded-for) section.
@@ -120,7 +120,7 @@ Condition Parameters
 * `sig_key={key}`: When signing outbound requests, use as the JWT key. Prepend value with `base64:` to use a Base64-encoded binary key. Overrides `sig_key` in pushpin.conf.
 * `id`: Set an optional identifier for the route. The id will be included in data emitted from Pushpin's stats socket.
 * `prefix`: Prepend this value to all subscribed channel names. For example, if `prefix=app1-` is set for a route, and the target server uses a GRIP instruction to subscribe a client to channel "foo", then the client becomes subscribed to "app1-foo" instead.
-* `aco`: Enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See the [Auto Cross-Origin](#auto-cross-origin) section. Overrides `auto_cross_origin=false` in pushpin.conf.
+* `aco`: Enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See [[Auto Cross-Origin|Auto-Cross-Origin]]. Overrides `auto_cross_origin=false` in pushpin.conf.
 * `jsonp_mode={basic|extended}`: In basic mode, the HTTP response body is wrapped in the JSONP callback. In extended mode, the entire HTTP response (headers and all) are encoded in JSON and then wrapped in the JSONP callback. The extended format is the same as expected by [Pollymer](/fanout/pollymer). Default is extended.
 * `json_cb={param}`: Specify the query parameter that specifies the JSONP callback to use. Default is "callback".
 * `json_body={param}`: Specify a query parameter that contains a JSON body for a JSONP request. If a client provides this query parameter, then the request body will be the query parameter's value with Content-Type application/json. The presence of this parameter is enough for the request to be considered a JSONP request, as long as `json_defcb` is also specified for the route. Otherwise, the client will need to supply a callback query parameter.
@@ -181,10 +181,5 @@ TBD.
 
 SSL
 ===
-
-TBD.
-
-Auto Cross-Origin
-=================
 
 TBD.
