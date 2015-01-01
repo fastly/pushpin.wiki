@@ -7,6 +7,8 @@ Enabling
 
 To enable Auto Cross-Origin for all routes, set `auto_cross_origin=true` in the proxy section of pushpin.conf. To enable Auto Cross-Origin on individual routes, include the `aco` parameter in the route condition.
 
+Congrats! Your web service now works from everywhere and you can get on with your life.
+
 Why inside the proxy?
 ---------------------
 
