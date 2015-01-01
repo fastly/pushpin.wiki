@@ -1,5 +1,12 @@
 Here we'll go over how to set up Pushpin and its dependencies.
 
+Binary packages
+===============
+
+If you're using Debian Jessie or Ubuntu 14.10, then Pushpin can be installed via package management::
+
+  sudo apt-get install pushpin
+
 Dependencies
 ============
 
