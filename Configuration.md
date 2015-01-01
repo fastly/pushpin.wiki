@@ -177,7 +177,26 @@ Same as above, but don't use SSL to communicate with the targets:
 X-Forwarded-For
 ===============
 
-TBD.
+Pushpin lets you manipulate the `X-Forwarded-For` header using instructions specified in the `x_forwarded_for` and `x_forwarded_for_trusted` fields in the proxy section of pushpin.conf. Each field contains a comma-delimited list of instructions. If the request is determined to be from a trusted client (because the request's `Grip-Sig` header validates with the configured `upstream_key`) then the `x_forwarded_for_trusted` field is used for the request. Otherwise, the `x_forwarded_for` field is used.
+
+There are two instructions available. The order they appear doesn't matter.
+
+* `truncate:{N}`: Keep the rightmost N IP addresses of `X-Forwarded-For`.
+* `append`: Append the IP address of the current request to `X-Forwarded-For`.
+
+For example, if you set up Pushpin so that clients can directly access it, but you want to know the IP addresses of incoming clients, then you might want to use a configuration like this:
+
+    [proxy]
+    x_forwarded_for=truncate:0,append
+
+This will completely replace the `X-Forwarded-For` header to contain just the requesting client's true IP address. The reason for the truncate is because we cannot trust this header if the client provides it.
+
+On the other hand, if you set up Pushpin behind a layer 7 load balancer (such as HAProxy) that already manipulates the `X-Forwarded-For` header in a similar fashion, then you can trust its value and simply append to it:
+
+    [proxy]
+    x_forwarded_for=append
+
+You could also not bother appending to it, since usually only the leftmost IP address is interesting to backends anyway.
 
 SSL
 ===
