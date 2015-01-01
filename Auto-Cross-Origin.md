@@ -7,8 +7,8 @@ Enabling
 
 To enable Auto Cross-Origin for all routes, set `auto_cross_origin=true` in the proxy section of pushpin.conf. To enable Auto Cross-Origin on individual routes, include the `aco` parameter in the route condition.
 
-Why inside Pushpin?
--------------------
+Why inside the proxy?
+---------------------
 
 Even though it is possible for backend applications to handle CORS and JSONP on their own, and perhaps quite easily with the right web framework middleware, Pushpin's out-of-band push mechanism adds additional complexity here. CORS headers and JSONP framing need to be included in the POST publish commands sent to Pushpin, otherwise you end up with your non-realtime interactions succeeding but realtime interactions failing.
 
