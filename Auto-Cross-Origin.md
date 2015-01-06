@@ -1,6 +1,6 @@
-The Pushpin proxy has a feature called Auto Cross-Origin. If enabled, Pushpin automatically provides CORS and JSONP wrapping on behalf of any backend servers.
-
 Many API developers don't care about cross-origin restrictions. They build an API at "api.example.com", and they just want it to be usable by anyone from anywhere.
+
+To help with this, the Pushpin proxy has a feature called Auto Cross-Origin. If enabled, Pushpin automatically provides CORS and JSONP wrapping on behalf of any backend servers.
 
 Enabling
 --------
