@@ -21,7 +21,7 @@ Global
 Runner
 ------
 
-When you run the `pushpin` executable, you're invoking a runner that simply runs other programs. The runner progrma uses the runner section of pushpin.conf to know what to launch and how.
+When you run the `pushpin` executable, you're invoking a runner that simply runs other programs. The runner program uses the runner section of pushpin.conf to know what to launch and how.
 
 * `services={stringlist}`: Comma-delimited list of services to run. If you want to run any of the services independently from the runner, you can remove them from this list. For example, if you are debugging `pushpin-proxy`, you can remove it from the services list, run `pushpin` to launch everything *except* `pushpin-proxy`, and then run the `pushpin-proxy` executable manually (perhaps with gdb or valgrind or such). Technically you can run each process manually and not use the runner at all!
 * `http_port={port}`: For the mongrel2 service, run an instance accepting non-SSL traffic on this port.
