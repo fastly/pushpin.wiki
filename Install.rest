@@ -10,36 +10,27 @@ If you're using Debian Jessie or Ubuntu 14.10, then Pushpin can be installed via
 Dependencies
 ============
 
-If you're using Debian or Ubuntu, then most dependencies can be installed via package management::
+If you're using Debian or Ubuntu, then all dependencies can be installed via package management::
 
   sudo apt-get install pkg-config libqt4-dev libqca2-dev \
     libqca2-plugin-ossl libqjson-dev libzmq3-dev python-zmq \
     python-setproctitle python-jinja2 python-tnetstring \
     mongrel2-core zurl
 
-If these dependencies are unavailable then you may need to install from source. We'll go over the somewhat interesting ones below.
+If you're on Mac OS X, you can use Homebrew (http://brew.sh) and pip (``sudo easy_install pip``) to install most dependencies::
 
-Mongrel2
---------
+  brew install pkg-config zeromq qt qca qjson mongrel2
+  sudo pip install pyzmq setproctitle jinja2 tnetstring
 
-Version 1.9.0 or higher of this program is needed. It depends on ZeroMQ and sqlite::
-
-  sudo apt-get install libzmq3-dev libsqlite3-dev sqlite3
-
-Now build/install it::
-
-  git clone git://github.com/zedshaw/mongrel2.git
-  cd mongrel2
-  git submodule init && git submodule update
-  make clean all
-  sudo make install
+On older versions of Debian/Ubuntu, or on Mac OS X, you'll need to install Zurl separately. See below.
 
 Zurl
 ----
 
 This depends on Qt, libcurl, and ZeroMQ. Get that stuff::
 
-  sudo apt-get install libzmq3-dev libqt4-dev libcurl4-openssl-dev libqjson-dev
+  Debian/Ubuntu: sudo apt-get install libzmq3-dev libqt4-dev libcurl4-openssl-dev libqjson-dev
+  Mac OS X: brew install zeromq qt curl qjson
 
 Now build/install it::
 
@@ -80,7 +71,12 @@ This means route all requests to localhost port 80. By default, Pushpin listens 
 
 The routes file may be edited while pushpin is running. It will notice and reread the file, with no restart needed.
 
-It's a good idea to have Pushpin managed by Upstart so that it is run at boot. Here's an example Upstart config::
+Start on boot
+=============
+
+It's a good idea to have Pushpin managed by a system process manager so that it is run at boot.
+
+For Ubuntu, here's an example Upstart config::
 
   description "pushpin"
 
