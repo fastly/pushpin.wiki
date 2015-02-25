@@ -10,52 +10,17 @@ If you're using Debian Jessie or Ubuntu 14.10, then Pushpin can be installed via
 Dependencies
 ============
 
-If you're using Debian or Ubuntu, then most dependencies can be installed via package management::
+If you're using a recent version of Debian or Ubuntu, then all dependencies can be installed via package management::
 
   sudo apt-get install pkg-config libqt4-dev libqca2-dev \
     libqca2-plugin-ossl libqjson-dev libzmq3-dev python-zmq \
     python-setproctitle python-jinja2 python-tnetstring \
     mongrel2-core zurl
 
-If you're on Mac OS X, you can use Homebrew (http://brew.sh) and pip (``sudo easy_install pip``) to install most dependencies::
+If you're on Mac OS X, then all dependencies can be installed via Homebrew (http://brew.sh) and pip (``sudo easy_install pip``)::
 
-  brew install pkg-config zeromq qt qca qjson mongrel2
+  brew install pkg-config zeromq qt qca qjson mongrel2 zurl
   sudo pip install pyzmq setproctitle jinja2 tnetstring
-
-On older versions of Debian/Ubuntu, or on Mac OS X, you'll need to install Zurl separately. See below.
-
-Mongrel2
---------
-Mongrel2 wasn't available in Ubuntu 14.04.2 LTS, so in case you need to build it, see below.
-
-Version 1.9.0 or higher of this program is needed. It depends on ZeroMQ and sqlite::
-
-  sudo apt-get install libzmq3-dev libsqlite3-dev sqlite3
-
-Now build/install it::
-
-  git clone git://github.com/zedshaw/mongrel2.git
-  cd mongrel2
-  git submodule init && git submodule update
-  make clean all
-  sudo make install
-
-Zurl
-----
-
-This depends on Qt, libcurl, and ZeroMQ. Get that stuff::
-
-  Debian/Ubuntu: sudo apt-get install libzmq3-dev libqt4-dev libcurl4-openssl-dev libqjson-dev
-  Mac OS X: brew install zeromq qt curl qjson
-
-Now build/install it::
-
-  git clone git://github.com/fanout/zurl.git
-  cd zurl
-  git submodule init && git submodule update
-  ./configure
-  make
-  sudo make install
 
 Building
 ========
