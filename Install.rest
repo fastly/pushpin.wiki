@@ -7,6 +7,8 @@ If you're using Debian Jessie or Ubuntu 14.10, then Pushpin can be installed via
 
   sudo apt-get install pushpin
 
+Otherwise, you'll need to install dependencies and build from source.
+
 Dependencies
 ============
 
