@@ -3,9 +3,13 @@ Here we'll go over how to set up Pushpin and its dependencies.
 Binary packages
 ===============
 
-If you're using Debian Jessie or Ubuntu 14.10, then Pushpin can be installed via package management::
+If you're using Debian Jessie or Ubuntu 14.10+, then Pushpin can be installed via ``apt-get``::
 
   sudo apt-get install pushpin
+
+If you're using Mac OS X with "Homebrew":http://brew.sh, then Pushpin can be installed via ``brew``::
+
+  brew install pushpin
 
 Otherwise, you'll need to install dependencies and build from source.
 
@@ -19,7 +23,7 @@ If you're using a recent version of Debian or Ubuntu, then all dependencies can 
     python-setproctitle python-jinja2 python-tnetstring \
     mongrel2-core zurl
 
-If you're on Mac OS X, then all dependencies can be installed via Homebrew (http://brew.sh) and pip (``sudo easy_install pip``)::
+If you're on Mac OS X, then all dependencies can be installed via "Homebrew":http://brew.sh and pip (``sudo easy_install pip``)::
 
   brew install pkg-config zeromq qt qca qjson mongrel2 zurl
   sudo pip install pyzmq setproctitle jinja2 tnetstring
