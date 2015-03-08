@@ -41,9 +41,9 @@ To build Pushpin:
 Running
 =======
 
-Grab the default config files and run:
+To run Pushpin from within the source tree, grab the default config files and run:
 
-    cp config/pushpin.conf config/internal.conf config/routes .
+    cp -r examples/config .
     ./pushpin
 
 You can also install it:
