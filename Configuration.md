@@ -47,6 +47,7 @@ Configuration used by the `pushpin-proxy` program.
 * `sig_iss={issuer}`: When signing outbound requests, use as the JWT `iss` claim field. Default is "pushpin".
 * `sig_key={key}`: When signing outbound requests, use as the JWT key. Prepend value with `base64:` to use a Base64-encoded binary key.
 * `upstream_key={key}`: Used to chain multiple Pushpin instances on a network path, which enables subscription forwarding. Set to the key used by the instance in front of this one. Prepend value with `base64:` to use a Base64-encoded binary key.
+* `sockjs_url={url}`: URL of SockJS client. Needed for the SockJS iframe transport to work. This only applies to routes with SockJS capability enabled.
 
 Handler
 -------
@@ -54,6 +55,7 @@ Handler
 Configuration used by the `pushpin-handler` program.
 
 * `push_in_spec={spec}`: ZeroMQ spec (bind PULL) for receiving publish commands.
+* `push_in_sub_spec={spec}`: ZeroMQ spec (bind SUB) for receiving published messages.
 * `push_in_http_addr={addr}`: TCP address to bind on for receiving publish commands via HTTP.
 * `push_in_http_port={port}`: TCP port to bind on for receiving publish commands via HTTP.
 * `stats_spec={spec}`: ZeroMQ spec (bind PUB) for sending stats.
@@ -126,6 +128,8 @@ Condition Parameters
 * `json_body={param}`: Specify a query parameter that contains a JSON body for a JSONP request. If a client provides this query parameter, then the request body will be the query parameter's value with Content-Type application/json. The presence of this parameter is enough for the request to be considered a JSONP request, as long as `json_defcb` is also specified for the route. Otherwise, the client will need to supply a callback query parameter.
 * `json_defcb={name}`: The default JSONP callback name to used. This only comes into play if the query parameter specified by `json_body` is detected in a request but without a callback parameter.
 * `orig_headers`: Magic parameter to help enable perfect header preservation across proxying. You almost certainly don't need this, but if you think you do, then ask about it on the mailing list. Used by [WebhookInbox](http://webhookinbox.com/).
+* `sockjs={string}`: Enable SockJS protocol compatibility at the specified path. SockJS may only be supported at one path location per route. If you want it to work from multiple paths, create additional routes with different `path_beg` values.
+* `sockjs_as_path={string}`: Destination WebSocket path to use when proxying to the target. By default, this is the same as the `sockjs` value.
 
 Target Parameters
 -----------------
