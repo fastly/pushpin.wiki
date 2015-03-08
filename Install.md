@@ -50,7 +50,7 @@ You can also install it:
 
     sudo make install
 
-The ``routes`` file should contain a line like this:
+The ``routes`` config file should contain a line like this:
 
     * localhost:80
 
