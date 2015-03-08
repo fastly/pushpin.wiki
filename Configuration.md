@@ -16,6 +16,7 @@ Global
 ------
 
 * `libdir={path}`: Path to pushpin library files (e.g. /usr/lib/pushpin). If unspecified, the libdir will be derived relatively (to allow launching Pushpin from within the source tree without installation).
+* `rundir={path}`: Where the runner should place runtime files such as pid files.
 * `include=internal.conf`: Tells Pushpin to find additional configuration in a separate file called internal.conf. These contain "private" settings used by Pushpin components that may change between releases. You can override them in pushpin.conf at your own risk.
 
 Runner
@@ -27,7 +28,6 @@ When you run the `pushpin` executable, you're invoking a runner that simply runs
 * `http_port={port}`: For the mongrel2 service, run an instance accepting non-SSL traffic on this port.
 * `https_ports={ports}`: Comma-delimited list of ports. For the mongrel2 service, run an instance accepting SSL traffic for each port specified. See the [SSL](#ssl) section.
 * `configdir={path}`: Path to runner config dir. This is where service config template files live, among other things.
-* `rundir={path}`: Where the runner should place runtime files such as pid files.
 * `logdir={path}`: Where the runner should write logfiles.
 * `mongrel2_bin={path}`: Full path of mongrel2 executable to use. Useful if you want the runner to launch a development version, e.g. `mongrel2_bin=/home/user/dev/mongrel2/bin/mongrel2`.
 * `m2sh_bin={path}`: Full path of m2sh executable to use.
@@ -60,6 +60,11 @@ Configuration used by the `pushpin-handler` program.
 * `push_in_http_port={port}`: TCP port to bind on for receiving publish commands via HTTP.
 * `stats_spec={spec}`: ZeroMQ spec (bind PUB) for sending stats.
 * `command_spec={spec}`: ZeroMQ spec (bind REP) for receiving commands.
+
+Spec templating
+---------------
+
+For IPC specs, you can use template parameter `{rundir}` to be substituted with the Pushpin run directory. For example, if the run directory is `/var/run/pushpin`, and you specify an IPC spec as `ipc://{rundir}/foo`, then it will be resolved to `ipc:///var/run/pushpin/foo` during use.
 
 Routes
 ======
