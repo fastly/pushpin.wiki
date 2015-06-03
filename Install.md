@@ -21,12 +21,12 @@ If you're using a recent version of Debian or Ubuntu, then all dependencies can 
     sudo apt-get install pkg-config libqt4-dev libqca2-dev \
       libqca2-plugin-ossl libqjson-dev libzmq3-dev python-zmq \
       python-setproctitle python-jinja2 python-tnetstring \
-      mongrel2-core zurl
+      python-blist mongrel2-core zurl
 
 If you're on Mac OS X, then all dependencies can be installed via [Homebrew](http://brew.sh) and pip (``sudo easy_install pip``):
 
     brew install pkg-config zeromq qt qca qjson mongrel2 zurl
-    sudo pip install pyzmq setproctitle jinja2 tnetstring
+    sudo pip install pyzmq setproctitle jinja2 tnetstring blist
 
 Building
 ========
