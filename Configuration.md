@@ -48,7 +48,7 @@ Configuration used by the `pushpin-proxy` program.
 * `sig_key={key}`: When signing outbound requests, use as the JWT key. Prepend value with `base64:` to use a Base64-encoded binary key.
 * `upstream_key={key}`: Used to chain multiple Pushpin instances on a network path, which enables subscription forwarding. Set to the key used by the instance in front of this one. Prepend value with `base64:` to use a Base64-encoded binary key.
 * `sockjs_url={url}`: URL of SockJS client. Needed for the SockJS iframe transport to work. This only applies to routes with SockJS capability enabled.
-* `updates_check={true|false}`: Check the updates.fanout.io server once per day for a new version of Pushpin, and log a message when a new version is available.
+* `updates_check={true|false}`: Check the updates.fanout.io server once per day for a new version of Pushpin, and log a message when a new version is available. No personally identifiable information is sent, only the current version number and OS type.
 
 Handler
 -------
