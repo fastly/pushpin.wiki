@@ -123,6 +123,7 @@ Condition Parameters
 * `ssl={yes|no}`: Match only if the incoming connection uses SSL or not.
 * `path_beg={string}`: Match only if the first part of the request URI path matches this value. E.g. `path_beg=/mypath`.
 * `path_rem={N}`: Remove N bytes from the beginning of the request URI before proxying. For example, if you want requests to `/mypath` to route to the target server's root, then you could do `path_beg=/mypath,path_rem=7`.
+* `replace_beg={string}`: Replace the beginning part of the request URI matched by `path_beg`. If `path_beg` is not specified, then prepend the value to the request URI. If `replace_beg` is set to an empty value, then remove the matched part.
 * `as_host={hostname}`: Override the Host header of the incoming request.
 * `sig_iss={issuer}`: When signing outbound requests, use as the JWT `iss` claim field. Overrides `sig_iss` in pushpin.conf.
 * `sig_key={key}`: When signing outbound requests, use as the JWT key. Prepend value with `base64:` to use a Base64-encoded binary key. Overrides `sig_key` in pushpin.conf.
