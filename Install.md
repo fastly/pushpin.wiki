@@ -21,14 +21,12 @@ If you're using a recent version of Debian or Ubuntu, then all dependencies can 
     sudo apt-get install pkg-config libqt4-dev libqca2-dev \
       libqca2-plugin-ossl libqjson-dev libzmq3-dev python-zmq \
       python-setproctitle python-jinja2 python-tnetstring \
-      python-sortedcontainers mongrel2-core zurl
+      mongrel2-core zurl
 
 If you're on Mac OS X, then all dependencies can be installed via [Homebrew](http://brew.sh) and pip (``sudo easy_install pip``):
 
     brew install pkg-config zeromq qt qca qjson mongrel2 zurl
-    sudo pip install pyzmq setproctitle jinja2 tnetstring sortedcontainers
-
-If the Python sortedcontainers module is not available to you, then the blist module will work in its place. It is available on Debian as `python-blist` and on PyPI as `blist`.
+    sudo pip install pyzmq setproctitle jinja2 tnetstring
 
 Building
 ========
