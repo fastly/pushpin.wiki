@@ -76,3 +76,18 @@ For Ubuntu, here's an example Upstart config:
 Save this as ``/etc/init/pushpin.conf``. It assumes pushpin is installed in the default location. Then launch:
 
     sudo start pushpin
+
+And here's an example Systemd config:
+
+```
+[Unit]
+Description=pushpin
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/pushpin
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
