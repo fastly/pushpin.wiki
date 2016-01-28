@@ -91,3 +91,9 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 ```
+
+Save this as `/lib/systemd/system/pushpin.service`. It assumes pushpin is installed in the default location. Then launch:
+
+```
+sudo service pushpin start
+```
