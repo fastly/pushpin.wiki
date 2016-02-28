@@ -34,7 +34,7 @@ To build Pushpin:
     git clone git://github.com/fanout/pushpin.git
     cd pushpin
     git submodule init && git submodule update
-    ./configure --qtselect=5
+    ./configure --qtselect=5 && make
 
 Running
 =======
