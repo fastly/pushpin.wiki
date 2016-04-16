@@ -5,22 +5,19 @@ Pushpin has two primary configuration files: pushpin.conf and routes. The pushpi
 
 If a relative path is used, then the file is looked up relative to the location of pushpin.conf.
 
-Pushpin.conf
-============
+# Pushpin.conf
 
 It is generally not necessary to edit pushpin.conf. You'll spend more time with the [routes file](#routes). However, if you need to change bind addresses or ports, or global settings that affect all routes, then this is the file to work with.
 
 The pushpin.conf file is an INI-style formatted config file with four sections: global, runner, proxy, and handler. Below are descriptions of the public fields:
 
-Global
-------
+## Global
 
 * `libdir={path}`: Path to pushpin library files (e.g. /usr/lib/pushpin). If unspecified, the libdir will be derived relatively (to allow launching Pushpin from within the source tree without installation).
 * `rundir={path}`: Where the runner should place runtime files such as pid files.
 * `include=internal.conf`: Tells Pushpin to find additional configuration in a separate file called internal.conf. These contain "private" settings used by Pushpin components that may change between releases. You can override them in pushpin.conf at your own risk.
 
-Runner
-------
+## Runner
 
 When you run the `pushpin` executable, you're invoking a runner that simply runs other programs. The runner program uses the runner section of pushpin.conf to know what to launch and how.
 
@@ -33,8 +30,7 @@ When you run the `pushpin` executable, you're invoking a runner that simply runs
 * `m2sh_bin={path}`: Full path of m2sh executable to use.
 * `zurl_bin={path}`: Full path of zurl executable to use.
 
-Proxy
------
+## Proxy
 
 Configuration used by the `pushpin-proxy` program.
 
@@ -50,8 +46,7 @@ Configuration used by the `pushpin-proxy` program.
 * `sockjs_url={url}`: URL of SockJS client. Needed for the SockJS iframe transport to work. This only applies to routes with SockJS capability enabled.
 * `updates_check={true|false}`: Check the updates.fanout.io server once per day for a new version of Pushpin, and log a message when a new version is available. No personally identifiable information is sent, only the current version number and OS type.
 
-Handler
--------
+## Handler
 
 Configuration used by the `pushpin-handler` program.
 
@@ -62,13 +57,11 @@ Configuration used by the `pushpin-handler` program.
 * `stats_spec={spec}`: ZeroMQ spec (bind PUB) for sending stats.
 * `command_spec={spec}`: ZeroMQ spec (bind REP) for receiving commands.
 
-Spec templating
----------------
+## Spec templating
 
 For IPC specs, you can use template parameter `{rundir}` to be substituted with the Pushpin run directory. For example, if the run directory is `/var/run/pushpin`, and you specify an IPC spec as `ipc://{rundir}/foo`, then it will be resolved to `ipc:///var/run/pushpin/foo` during use.
 
-Routes
-======
+# Routes
 
 The routes file is a text file where each line specifies a proxying route. The format of each line is a route condition and then one or more routing targets, all separated by spaces.
 
@@ -103,8 +96,7 @@ Routing conditions and targets may contain optional parameters. For example:
 
 The above line would mean to route incoming HTTPS or WSS requests for example.com to target1, and the proxying should be done with SSL as well, but the certificate of the target server should not be checked. Requests for domains other than example.com, or non-SSL requests for example.com, would route to target2. For further details about parameters, see the [Condition Parameters](#condition-parameters) and [Target Parameters](#target-parameters) sections below.
 
-ZeroMQ Targets
---------------
+## ZeroMQ Targets
 
 In addition to normal HTTP/WebSocket targets (indicated using the form `host:port`), Pushpin can route to ZeroMQ targets as well. The protocol used is [ZHTTP](http://rfc.zeromq.org/spec:33), which supports PULL/SUB and REQ/REP modes. Use a target of the form `zhttp/spec` for PULL/SUB and `zhttpreq/spec` for REQ/REP.
 
@@ -116,8 +108,7 @@ Pushpin binds to the address spec. Handlers connect to it.
 
 ZeroMQ targets can be useful if you want to write a backend GRIP service without a web server.
 
-Condition Parameters
---------------------
+## Condition Parameters
 
 * `proto={http|ws}`: Match only if the incoming connection uses a specific protocol.
 * `ssl={yes|no}`: Match only if the incoming connection uses SSL or not.
@@ -138,8 +129,7 @@ Condition Parameters
 * `sockjs={string}`: Enable SockJS protocol compatibility at the specified path. SockJS may only be supported at one path location per route. If you want it to work from multiple paths, create additional routes with different `path_beg` values.
 * `sockjs_as_path={string}`: Destination WebSocket path to use when proxying to the target. By default, this is the same as the `sockjs` value.
 
-Target Parameters
------------------
+## Target Parameters
 
 * `ssl`: Connect to target using SSL.
 * `insecure`: When connecting using SSL, don't fail if the certificate is invalid.
@@ -149,8 +139,7 @@ Target Parameters
 * `over_http`: For WebSocket connections, use HTTP to communicate with the target server. (WebSocket only)
 * `ipc_file_mode={mode}`: For ZeroMQ targets using an ipc spec, set the permissions of the FIFO object using octal. E.g. `ipc_file_mode=777`.
 
-Routing Examples
-----------------
+## Routing Examples
 
 Route HTTP traffic to port 8000 and WebSocket traffic to port 9000:
 
@@ -185,8 +174,7 @@ Same as above, but don't use SSL to communicate with the targets:
     *,ssl=yes localhost:8001
     * localhost:8000
 
-X-Forwarded-For
-===============
+# X-Forwarded-For
 
 Pushpin lets you manipulate the `X-Forwarded-For` header using instructions specified in the `x_forwarded_for` and `x_forwarded_for_trusted` fields in the proxy section of pushpin.conf. Each field contains a comma-delimited list of instructions. If the request is determined to be from a trusted client (because the request's `Grip-Sig` header validates with the configured `upstream_key`) then the `x_forwarded_for_trusted` field is used for the request. Otherwise, the `x_forwarded_for` field is used.
 
@@ -209,8 +197,7 @@ On the other hand, if you set up Pushpin behind a layer 7 load balancer (such as
 
 You could also not bother appending to it, since usually only the leftmost IP address is interesting to backends anyway.
 
-SSL
-===
+# SSL
 
 Incoming connections are handled by Mongrel2. Each mongrel2 process listens on one port, servicing either SSL or non-SSL traffic. To listen for SSL connections, set the https_ports field in the runner section of pushpin.conf. E.g.:
 
