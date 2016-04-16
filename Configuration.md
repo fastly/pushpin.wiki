@@ -36,6 +36,7 @@ Configuration used by the `pushpin-proxy` program.
 
 * `routesfile={path}`: Path to the "routes" file. If a relative path is used, then the file is looked up relative to the location of pushpin.conf.
 * `auto_cross_origin={true|false}`: If true, enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See [[Auto Cross-Origin|Auto-Cross-Origin]].
+* `accept_x_forwarded_protocol={true|false}`: If true, then process `X-Forwarded-Protocol` on incoming requests.
 * `set_x_forwarded_protocol={true|false}`: If true, set the `X-Forwarded-Protocol` header when proxying.
 * `x_forwarded_for={instructions}`: Comma-delimited list of instructions for handling `X-Forwarded-For` headers. See the [X-Forwarded-For](#x-forwarded-for) section.
 * `x_forwarded_for_trusted={instructions}`: Comma-delimited list of instructions for handling `X-Forwarded-For` headers from senders verified with `upstream_key`. See the [X-Forwarded-For](#x-forwarded-for) section.
