@@ -16,16 +16,19 @@ The pushpin.conf file is an INI-style formatted config file with four sections: 
 * `libdir={path}`: Path to pushpin library files (e.g. /usr/lib/pushpin). If unspecified, the libdir will be derived relatively (to allow launching Pushpin from within the source tree without installation).
 * `rundir={path}`: Where the runner should place runtime files such as pid files.
 * `include=internal.conf`: Tells Pushpin to find additional configuration in a separate file called internal.conf. These contain "private" settings used by Pushpin components that may change between releases. You can override them in pushpin.conf at your own risk.
+* `ipc_prefix={string}`: Prefix all ZeroMQ IPC filenames. Normally not used directly. Pass ``--id`` to the runner instead.
+* `port_offset={int}`: Increment all ZeroMQ TCP ports and the HTTP control server port. Normally not used directly. Pass ``--id`` to the runner instead.
 
 ## Runner
 
 When you run the `pushpin` executable, you're invoking a runner that simply runs other programs. The runner program uses the runner section of pushpin.conf to know what to launch and how.
 
 * `services={stringlist}`: Comma-delimited list of services to run. If you want to run any of the services independently from the runner, you can remove them from this list. For example, if you are debugging `pushpin-proxy`, you can remove it from the services list, run `pushpin` to launch everything *except* `pushpin-proxy`, and then run the `pushpin-proxy` executable manually (perhaps with gdb or valgrind or such). Technically you can run each process manually and not use the runner at all!
-* `http_port={port}`: For the mongrel2 service, run an instance accepting non-SSL traffic on this port.
-* `https_ports={ports}`: Comma-delimited list of ports. For the mongrel2 service, run an instance accepting SSL traffic for each port specified. See the [SSL](#ssl) section.
+* `http_port={port}`: For the mongrel2 service, run an instance accepting non-SSL traffic on this port. Prefix with `address:` to bind to a specific interface, e.g. `http_port=127.0.0.1:7999`.
+* `https_ports={ports}`: Comma-delimited list of ports. For the mongrel2 service, run an instance accepting SSL traffic for each port specified. Prefix with `address:` to bind a specific interface. See the [SSL](#ssl) section.
 * `configdir={path}`: Path to runner config dir. This is where service config template files live, among other things.
 * `logdir={path}`: Where the runner should write logfiles.
+* `log_level={int}`: Log level of runner's log output as well as the log level of subprocesses.
 * `mongrel2_bin={path}`: Full path of mongrel2 executable to use. Useful if you want the runner to launch a development version, e.g. `mongrel2_bin=/home/user/dev/mongrel2/bin/mongrel2`.
 * `m2sh_bin={path}`: Full path of m2sh executable to use.
 * `zurl_bin={path}`: Full path of zurl executable to use.
@@ -35,6 +38,7 @@ When you run the `pushpin` executable, you're invoking a runner that simply runs
 Configuration used by the `pushpin-proxy` program.
 
 * `routesfile={path}`: Path to the "routes" file. If a relative path is used, then the file is looked up relative to the location of pushpin.conf.
+* `debug={true|false}`: Pushpin error responses are normally vague, in order to not leak any internal information. However this can make debugging difficult. If debug mode is enabled, then error responses will be more informative.
 * `auto_cross_origin={true|false}`: If true, enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See [[Auto Cross-Origin|Auto-Cross-Origin]].
 * `accept_x_forwarded_protocol={true|false}`: If true, then process `X-Forwarded-Protocol` on incoming requests.
 * `set_x_forwarded_protocol={true|false}`: If true, set the `X-Forwarded-Protocol` header when proxying.
@@ -46,6 +50,7 @@ Configuration used by the `pushpin-proxy` program.
 * `upstream_key={key}`: Used to chain multiple Pushpin instances on a network path, which enables subscription forwarding. Set to the key used by the instance in front of this one. Prepend value with `base64:` to use a Base64-encoded binary key.
 * `sockjs_url={url}`: URL of SockJS client. Needed for the SockJS iframe transport to work. This only applies to routes with SockJS capability enabled.
 * `updates_check={true|false}`: Check the updates.fanout.io server once per day for a new version of Pushpin, and log a message when a new version is available. No personally identifiable information is sent, only the current version number and OS type.
+* `organization_name={string}`: A voluntary way to send identifying information during the updates check. This helps the Pushpin developers understand who is using the software. If you enjoy this software, set this field to your company name! :)
 
 ## Handler
 
@@ -121,6 +126,7 @@ ZeroMQ targets can be useful if you want to write a backend GRIP service without
 * `sig_key={key}`: When signing outbound requests, use as the JWT key. Prepend value with `base64:` to use a Base64-encoded binary key. Overrides `sig_key` in pushpin.conf.
 * `id`: Set an optional identifier for the route. The id will be included in data emitted from Pushpin's stats socket.
 * `prefix`: Prepend this value to all subscribed channel names. For example, if `prefix=app1-` is set for a route, and the target server uses a GRIP instruction to subscribe a client to channel "foo", then the client becomes subscribed to "app1-foo" instead.
+* `debug`: Enable debug mode. Requests to this route that result in an error will receive more informative error responses.
 * `aco`: Enable auto cross-origin mode, which provides automatic CORS and JSONP wrapping as-needed. See [[Auto Cross-Origin|Auto-Cross-Origin]]. Overrides `auto_cross_origin=false` in pushpin.conf.
 * `jsonp_mode={basic|extended}`: In basic mode, the HTTP response body is wrapped in the JSONP callback. In extended mode, the entire HTTP response (headers and all) are encoded in JSON and then wrapped in the JSONP callback. The extended format is the same as expected by [Pollymer](/fanout/pollymer). Default is extended.
 * `json_cb={param}`: Specify the query parameter that specifies the JSONP callback to use. Default is "callback".
