@@ -142,6 +142,7 @@ ZeroMQ targets can be useful if you want to write a backend GRIP service without
 * `insecure`: When connecting using SSL, don't fail if the certificate is invalid.
 * `untrusted`: Don't allow proxying to the internal network (specifically, the policies allowed by Zurl).
 * `host={hostname}`: Override the Host header when proxying. Similar to the Condition Parameter `as_host`, except per-target.
+* `trust_connect_host`: Check certificate against the target host without having to change the host being requested.
 * `sub={channel}`: Automatically subscribe connection to channel. Useful for testing with a target WebSocket server that doesn't support GRIP. (WebSocket only)
 * `over_http`: For WebSocket connections, use HTTP to communicate with the target server. (WebSocket only)
 * `ipc_file_mode={mode}`: For ZeroMQ targets using an ipc spec, set the permissions of the FIFO object using octal. E.g. `ipc_file_mode=777`.
